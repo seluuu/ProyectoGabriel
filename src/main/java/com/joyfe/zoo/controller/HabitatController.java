@@ -1,7 +1,9 @@
 package com.joyfe.zoo.controller;
 
+import com.joyfe.zoo.dto.AnimalResponse;
 import com.joyfe.zoo.dto.HabitatRequest;
 import com.joyfe.zoo.dto.HabitatResponse;
+import com.joyfe.zoo.service.AnimalService;
 import com.joyfe.zoo.service.HabitatService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +18,11 @@ import java.util.List;
 public class HabitatController {
 
     private final HabitatService habitatService;
+    private final AnimalService animalService;
 
-    public HabitatController(HabitatService habitatService) {
+    public HabitatController(HabitatService habitatService, AnimalService animalService) {
         this.habitatService = habitatService;
+        this.animalService = animalService;
     }
 
     @GetMapping
@@ -54,5 +58,10 @@ public class HabitatController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeHabitat(@PathVariable Long id) {
         habitatService.delete(id);
+    }
+
+    @GetMapping("/{id}/animals")
+    public List<AnimalResponse> listAnimalsByHabitat(@PathVariable Long id) {
+        return animalService.findByHabitatId(id);
     }
 }

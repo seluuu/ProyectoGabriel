@@ -32,7 +32,7 @@ public class HabitatService {
     public List<HabitatResponse> findAll() {
         return habitatRepository.findAll()
                 .stream()
-                .map(habitatMapper::toResponse)
+                .map(habitatMapper::toResponse) //Formato lambda: habitat -> habitatMapper.toResponse(habitat)
                 .toList();
     }
 
