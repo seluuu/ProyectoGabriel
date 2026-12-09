@@ -1,0 +1,15 @@
+meta {
+  name: 07b GET animals filtrados (200)
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/api/v1/animals?diet=CARNIVORE
+  body: none
+  auth: none
+}
+
+params:query {
+  diet: CARNIVORE
+}

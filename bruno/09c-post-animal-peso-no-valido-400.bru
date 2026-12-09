@@ -1,0 +1,25 @@
+meta {
+  name: 09c POST animal peso no valido (400)
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/api/v1/animals
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Nala",
+    "species": "Panthera leo",
+    "weightKg": 0,
+    "diet": "CARNIVORE",
+    "habitatId": 2
+  }
+}

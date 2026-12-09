@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "P1-zoo-api",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

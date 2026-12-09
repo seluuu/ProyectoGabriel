@@ -1,0 +1,25 @@
+meta {
+  name: 09b POST animal habitat inexistente (404)
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/api/v1/animals
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Nala",
+    "species": "Panthera leo",
+    "weightKg": 135.0,
+    "diet": "CARNIVORE",
+    "habitatId": 999
+  }
+}

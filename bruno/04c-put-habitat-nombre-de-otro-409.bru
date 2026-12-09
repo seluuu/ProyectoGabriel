@@ -1,0 +1,24 @@
+meta {
+  name: 04c PUT habitat nombre de otro (409)
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/api/v1/habitats/4
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Selva Tropical",
+    "capacity": 12,
+    "climate": "DESERT",
+    "open": true
+  }
+}
